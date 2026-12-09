@@ -176,7 +176,7 @@ const $ = id => document.getElementById(id);
 const STORAGE = "tinyquest_v2_state";
 let state = {xp:0,completed:0,streak:0,lastDay:"",favorites:[],history:[]};
 let currentQuest = null;
-function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];}catch(e){}}
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!saved.completed){state.completed=Number(localStorage.getItem("tqCompleted")||0);}if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];}catch(e){}}
 function saveState(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){showToast("Your browser couldn't save progress.");}}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function yesterdayKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
