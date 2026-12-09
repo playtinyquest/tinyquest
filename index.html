@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TinyQuest ✨</title>
+<style>
+:root {
+  --purple:#7655e8;
+  --pink:#ff78aa;
+  --yellow:#ffdb68;
+  --blue:#dff2ff;
+  --ink:#292442;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,#fff1f7,#eeeaff,#e5f6ff);
+  min-height:100vh;
+}
+header {
+  text-align:center;
+  padding:35px 15px 22px;
+}
+.logo { font-size:42px; font-weight:900; color:var(--purple); }
+header p { margin:8px 0; font-size:17px; }
+main { max-width:760px; margin:auto; padding:12px 18px 50px; }
+.card {
+  background:white;
+  border-radius:24px;
+  padding:23px;
+  margin:16px 0;
+  box-shadow:0 8px 25px #48358b12;
+}
+h2 { margin-top:0; }
+label { display:block; font-weight:bold; margin:14px 0 7px; }
+select {
+  width:100%;
+  padding:13px;
+  border:2px solid #e6e0fa;
+  border-radius:12px;
+  background:white;
+  font-size:16px;
+  color:var(--ink);
+}
+button {
+  border:0;
+  border-radius:14px;
+  padding:14px 18px;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  background:var(--purple);
+  color:white;
+}
+button:hover { filter:brightness(1.07); }
+button:focus-visible,select:focus-visible {
+  outline:3px solid var(--pink);
+  outline-offset:3px;
+}
+.generate { width:100%; margin-top:20px; font-size:18px; }
+.quest {
+  background:linear-gradient(135deg,#f0eaff,#fff0f6);
+  text-align:center;
+  border:2px solid #e8ddff;
+}
+.quest-emoji { font-size:55px; }
+.quest h2 { color:var(--purple); font-size:26px; }
+.quest p { font-size:17px; line-height:1.5; }
+.pill {
+  display:inline-block;
+  background:#fff;
+  border-radius:30px;
+  padding:7px 12px;
+  margin:4px;
+  font-size:13px;
+}
+.actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.actions button { flex:1; min-width:130px; }
+.secondary { background:#ff80ad; }
+.daily { background:#fff8df; }
+.stats { display:flex; justify-content:space-around; text-align:center; gap:10px; }
+.stats strong { display:block; font-size:26px; color:var(--purple); }
+.badges { display:flex; flex-wrap:wrap; gap:8px; }
+.badge {
+  background:#f1edff;
+  border-radius:14px;
+  padding:10px;
+  font-size:14px;
+}
+.locked { opacity:.4; }
+footer { text-align:center; padding:20px; color:#777; }
+.hidden { display:none; }
+@media(max-width:480px) {
+  .logo { font-size:35px; }
+  .card { padding:18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✨ TinyQuest</div>
+  <p>Turn your free time into little adventures!</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>🎯 Find your next quest</h2>
+    <p>Choose your mood and let the adventure begin.</p>
+
+    <label for="time">How much time do you have?</label>
+    <select id="time">
+      <option value="5">5 minutes</option>
+      <option value="10">10 minutes</option>
+      <option value="20">20 minutes</option>
+      <option value="30">30 minutes</option>
+    </select>
+
+    <label for="place">Where are you?</label>
+    <select id="place">
+      <option value="any">Anywhere</option>
+      <option value="inside">Indoors</option>
+      <option value="outside">Outdoors</option>
+    </select>
+
+    <label for="people">Who's joining?</label>
+    <select id="people">
+      <option value="any">Anyone</option>
+      <option value="solo">Just me</option>
+      <option value="friends">Friends or family</option>
+    </select>
+
+    <label for="vibe">Choose your vibe</label>
+    <select id="vibe">
+      <option value="any">Surprise me!</option>
+      <option value="creative">Creative 🎨</option>
+      <option value="brainy">Brainy 🧠</option>
+      <option value="silly">Silly 😂</option>
+      <option value="calm">Calm 🌿</option>
+    </select>
+
+    <button class="generate" onclick="generateQuest()">✨ Generate my quest!</button>
+  </section>
+
+  <section class="card quest hidden" id="questCard" aria-live="polite">
+    <div class="quest-emoji" id="questEmoji">🎨</div>
+    <h2 id="questTitle">Your quest</h2>
+    <p id="questDescription"></p>
+    <span class="pill" id="questTime"></span>
+    <span class="pill" id="questPlace"></span>
+    <div class="actions" style="margin-top:20px">
+      <button onclick="completeQuest()">✅ I did it!</button>
+      <button class="secondary" onclick="shareQuest()">📤 Share quest</button>
+    </div>
+  </section>
+
+  <section class="card daily">
+    <h2>🌟 Today's featured quest</h2>
+    <h3 id="dailyTitle"></h3>
+    <p id="dailyDescription"></p>
+    <span class="pill" id="dailyTime"></span>
+  </section>
+
+  <section class="card">
+    <h2>🏆 Your progress</h2>
+    <div class="stats">
+      <div><strong id="completed">0</strong>Quests done</div>
+      <div><strong id="level">1</strong>Level</div>
+    </div>
+    <h3>My badges</h3>
+    <div class="badges" id="badges"></div>
+  </section>
+</main>
+
+<footer>Made with 💜 by TinyQuest · Every little adventure counts!</footer>
+
+<script>
+const quests = [
+ {title:"Color Hunt",emoji:"🌈",desc:"Find five things around you that are the same color. Can you find them all?",time:5,place:"inside",people:"solo",vibe:"creative"},
+ {title:"Silly Story",emoji:"😂",desc:"Make up a funny story using three random objects near you.",time:10,place:"any",people:"any",vibe:"silly"},
+ {title:"Mini Masterpiece",emoji:"🎨",desc:"Draw a picture using only circles, squares, and triangles.",time:10,place:"inside",people:"solo",vibe:"creative"},
+ {title:"Cloud Watcher",emoji:"☁️",desc:"Look at the clouds and imagine what shapes or creatures you can see.",time:10,place:"outside",people:"solo",vibe:"calm"},
+ {title:"Memory Challenge",emoji:"🧠",desc:"Look at ten objects for thirty seconds. Look away and see how many you remember.",time:10,place:"any",people:"any",vibe:"brainy"},
+ {title:"Dance Break",emoji:"💃",desc:"Put on a favorite song and invent your own silly dance moves.",time:5,place:"inside",people:"any",vibe:"silly"},
+ {title:"Nature Detective",emoji:"🍃",desc:"Find five interesting natural things outside. Leave everything where you found it.",time:20,place:"outside",people:"any",vibe:"brainy"},
+ {title:"Paper Tower",emoji:"🏗️",desc:"Build the tallest tower you can using only paper. No tape allowed!",time:10,place:"inside",people:"solo",vibe:"creative"},
+ {title:"Kindness Quest",emoji:"💛",desc:"Do one thoughtful thing to make someone's day a little brighter.",time:10,place:"any",people:"any",vibe:"calm"},
+ {title:"Word Wizard",emoji:"📚",desc:"Think of ten words that start with the same letter in one minute.",time:5,place:"any",people:"solo",vibe:"brainy"},
+ {title:"Photo Adventure",emoji:"📸",desc:"Take three creative photos of interesting patterns or colors.",time:20,place:"any",people:"solo",vibe:"creative"},
+ {title:"Riddle Time",emoji:"❓",desc:"Invent a riddle and challenge someone to solve it.",time:10,place:"any",people:"friends",vibe:"brainy"},
+ {title:"Dream Room",emoji:"🏡",desc:"Sketch your dream room and add five fun details.",time:20,place:"inside",people:"solo",vibe:"creative"},
+ {title:"Animal Moves",emoji:"🐸",desc:"Take turns acting like different animals while everyone guesses.",time:10,place:"any",people:"friends",vibe:"silly"},
+ {title:"Quiet Minute",emoji:"🌿",desc:"Take a peaceful break. Notice five things you can see and hear.",time:5,place:"any",people:"solo",vibe:"calm"},
+ {title:"Alphabet Race",emoji:"🔤",desc:"Find an object for as many letters of the alphabet as you can.",time:20,place:"any",people:"friends",vibe:"brainy"},
+ {title:"Outside Sketch",emoji:"✏️",desc:"Find something interesting outside and draw it in your own style.",time:20,place:"outside",people:"solo",vibe:"creative"},
+ {title:"Joke Creator",emoji:"🤣",desc:"Make up three original jokes and share your favorite one.",time:10,place:"any",people:"any",vibe:"silly"},
+ {title:"Mini Adventure",emoji:"🧭",desc:"Explore a familiar outdoor area with a grown-up's permission. Notice something new.",time:30,place:"outside",people:"any",vibe:"calm"},
+ {title:"Puzzle Maker",emoji:"🧩",desc:"Create a little puzzle or brain teaser for someone to solve.",time:20,place:"inside",people:"solo",vibe:"brainy"}
+];
+
+let currentQuest = null;
+let completedCount = Number(localStorage.getItem("tqCompleted") || 0);
+
+function generateQuest() {
+ const time = Number(document.getElementById("time").value);
+ const place = document.getElementById("place").value;
+ const people = document.getElementById("people").value;
+ const vibe = document.getElementById("vibe").value;
+
+ const matches = quests.filter(q =>
+   q.time <= time &&
+   (place === "any" || q.place === "any" || q.place === place) &&
+   (people === "any" || q.people === "any" || q.people === people) &&
+   (vibe === "any" || q.vibe === vibe)
+ );
+
+ if (!matches.length) {
+   alert("No quests match those choices yet. Try changing a filter!");
+   return;
+ }
+
+ currentQuest = matches[Math.floor(Math.random()*matches.length)];
+ document.getElementById("questEmoji").textContent = currentQuest.emoji;
+ document.getElementById("questTitle").textContent = currentQuest.title;
+ document.getElementById("questDescription").textContent = currentQuest.desc;
+ document.getElementById("questTime").textContent = currentQuest.time+" minutes";
+ document.getElementById("questPlace").textContent =
+   currentQuest.place === "any" ? "Anywhere" : currentQuest.place;
+ document.getElementById("questCard").classList.remove("hidden");
+}
+
+function completeQuest() {
+ if (!currentQuest) return;
+ completedCount++;
+ localStorage.setItem("tqCompleted",completedCount);
+ updateProgress();
+ alert("Quest completed! You're awesome! 🎉");
+ currentQuest = null;
+ document.getElementById("questCard").classList.add("hidden");
+}
+
+async function shareQuest() {
+ if (!currentQuest) return;
+ const message = "✨ My TinyQuest: "+currentQuest.title+"\n"+currentQuest.desc+"\nTry TinyQuest!";
+ try {
+   if (navigator.share) await navigator.share({title:"TinyQuest",text:message});
+   else {
+     await navigator.clipboard.writeText(message);
+     alert("Quest copied! You can paste it anywhere.");
+   }
+ } catch(e) {
+   if (e.name !== "AbortError") alert("Sharing isn't available right now.");
+ }
+}
+
+function updateProgress() {
+ document.getElementById("completed").textContent = completedCount;
+ document.getElementById("level").textContent = Math.floor(completedCount/5)+1;
+ const milestones = [
+   {n:1,label:"🌱 First Quest"},
+   {n:5,label:"⭐ Quest Explorer"},
+   {n:10,label:"🏆 Quest Champion"},
+   {n:25,label:"🚀 Adventure Legend"}
+ ];
+ document.getElementById("badges").innerHTML = milestones.map(b =>
+   `<span class="badge ${completedCount>=b.n?"":"locked"}">${b.label} ${completedCount>=b.n?"✓":"🔒"}</span>`
+ ).join("");
+}
+
+function showDailyQuest() {
+ const day = Math.floor(Date.now()/86400000);
+ const q = quests[day % quests.length];
+ document.getElementById("dailyTitle").textContent = q.emoji+" "+q.title;
+ document.getElementById("dailyDescription").textContent = q.desc;
+ document.getElementById("dailyTime").textContent = q.time+" minutes";
+}
+
+showDailyQuest();
+updateProgress();
+</script>
+</body>
+</html>
