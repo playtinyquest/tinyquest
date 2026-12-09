@@ -1,286 +1,204 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TinyQuest ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7664f4">
+<meta name="description" content="Find something fun to do. TinyQuest turns your free time into creative, curious, and memorable mini-adventures.">
+<title>TinyQuest — Make Your Free Time Count</title>
 <style>
-:root {
-  --purple:#7655e8;
-  --pink:#ff78aa;
-  --yellow:#ffdb68;
-  --blue:#dff2ff;
-  --ink:#292442;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(135deg,#fff1f7,#eeeaff,#e5f6ff);
-  min-height:100vh;
-}
-header {
-  text-align:center;
-  padding:35px 15px 22px;
-}
-.logo { font-size:42px; font-weight:900; color:var(--purple); }
-header p { margin:8px 0; font-size:17px; }
-main { max-width:760px; margin:auto; padding:12px 18px 50px; }
-.card {
-  background:white;
-  border-radius:24px;
-  padding:23px;
-  margin:16px 0;
-  box-shadow:0 8px 25px #48358b12;
-}
-h2 { margin-top:0; }
-label { display:block; font-weight:bold; margin:14px 0 7px; }
-select {
-  width:100%;
-  padding:13px;
-  border:2px solid #e6e0fa;
-  border-radius:12px;
-  background:white;
-  font-size:16px;
-  color:var(--ink);
-}
-button {
-  border:0;
-  border-radius:14px;
-  padding:14px 18px;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-  background:var(--purple);
-  color:white;
-}
-button:hover { filter:brightness(1.07); }
-button:focus-visible,select:focus-visible {
-  outline:3px solid var(--pink);
-  outline-offset:3px;
-}
-.generate { width:100%; margin-top:20px; font-size:18px; }
-.quest {
-  background:linear-gradient(135deg,#f0eaff,#fff0f6);
-  text-align:center;
-  border:2px solid #e8ddff;
-}
-.quest-emoji { font-size:55px; }
-.quest h2 { color:var(--purple); font-size:26px; }
-.quest p { font-size:17px; line-height:1.5; }
-.pill {
-  display:inline-block;
-  background:#fff;
-  border-radius:30px;
-  padding:7px 12px;
-  margin:4px;
-  font-size:13px;
-}
-.actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-.actions button { flex:1; min-width:130px; }
-.secondary { background:#ff80ad; }
-.daily { background:#fff8df; }
-.stats { display:flex; justify-content:space-around; text-align:center; gap:10px; }
-.stats strong { display:block; font-size:26px; color:var(--purple); }
-.badges { display:flex; flex-wrap:wrap; gap:8px; }
-.badge {
-  background:#f1edff;
-  border-radius:14px;
-  padding:10px;
-  font-size:14px;
-}
-.locked { opacity:.4; }
-footer { text-align:center; padding:20px; color:#777; }
-.hidden { display:none; }
-@media(max-width:480px) {
-  .logo { font-size:35px; }
-  .card { padding:18px; }
-}
+:root{--bg:#f7f5ff;--surface:#fff;--ink:#24213d;--muted:#77748e;--purple:#7664f4;--purple2:#a18bff;--pink:#ff83b5;--yellow:#ffdc75;--mint:#9ce8d1;--line:#ebe8f7;--shadow:0 16px 45px rgba(61,47,130,.10);--radius:25px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#fce8f2 0,transparent 28%),radial-gradient(circle at 95% 12%,#e5f6ff 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:21px;font-weight:950;letter-spacing:-.8px}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-size:22px;box-shadow:0 7px 18px #7664f444}.top-actions{display:flex;gap:9px}.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:9px 12px;font-weight:750}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,6vw,65px);border-radius:34px;background:linear-gradient(115deg,#7664f4 0%,#9478fa 48%,#ed83bd 100%);color:white;box-shadow:0 22px 55px #7664f433}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff17}.hero:before{width:270px;height:270px;right:-60px;top:-120px}.hero:after{width:160px;height:160px;right:190px;bottom:-115px}.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;opacity:.88}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-3px;margin:13px 0}.hero p{font-size:clamp(16px,2.5vw,19px);max-width:510px;color:#fffdfd;opacity:.95;margin:0}.hero-note{display:inline-flex;align-items:center;gap:8px;margin-top:23px;padding:9px 13px;border-radius:99px;background:#ffffff20;border:1px solid #ffffff40;font-size:13px;font-weight:750}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 15px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.8px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.panel{background:var(--surface);border:1px solid #ffffff;border-radius:var(--radius);padding:clamp(18px,3vw,27px);box-shadow:var(--shadow)}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.field label{display:block;font-size:13px;font-weight:850;margin:0 0 7px}.field select{width:100%;appearance:none;background-color:#fbfaff;border:1.5px solid var(--line);border-radius:13px;padding:13px 38px 13px 13px;color:var(--ink);outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2377748e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}.field select:focus,button:focus-visible{outline:3px solid #ff83b588;outline-offset:2px}.primary,.secondary,.quiet{border:0;border-radius:14px;padding:13px 18px;font-weight:900;transition:transform .18s,filter .18s}.primary{background:var(--purple);color:white;box-shadow:0 8px 18px #7664f43b}.primary:hover,.secondary:hover,.quiet:hover{transform:translateY(-2px);filter:brightness(1.04)}.generate-row{display:flex;gap:12px;margin-top:20px}.generate-row .primary{flex:1;font-size:17px}.secondary{background:#fff0f6;color:#a83c70}.quiet{background:#f2efff;color:#6252ca}
+.quest-result{display:none;margin-top:18px;border:1px solid #e6defe;border-radius:22px;padding:24px;background:linear-gradient(135deg,#f2efff,#fff1f7)}.quest-result.show{display:block;animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.quest-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.quest-emoji{font-size:44px;line-height:1}.quest-result h3{font-size:27px;letter-spacing:-.7px;margin:12px 0 5px}.quest-result p{margin:0;color:#57536f;font-size:16px;max-width:720px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.chip{border-radius:99px;padding:6px 10px;background:#fff;font-size:12px;font-weight:800;color:#625a83}.quest-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.quest-actions button{flex:1;min-width:130px}.favorite-toggle{border:1px solid #e8defb;background:white;border-radius:13px;padding:9px 12px;font-size:18px}
+.feature-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.daily-card{background:linear-gradient(135deg,#fff4d4,#fffaf0);border:1px solid #ffedbd}.daily-card h3{font-size:22px;margin:8px 0 5px}.daily-card p{margin:0;color:#6c5b35}.daily-card .primary{margin-top:16px;background:#ed9c36;box-shadow:none}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#faf9ff;border-radius:16px;padding:14px;text-align:center}.stat strong{display:block;color:var(--purple);font-size:27px;line-height:1.2}.stat span{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.5px}.progress-track{height:9px;background:#eeebfa;border-radius:99px;overflow:hidden;margin:15px 0 7px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;transition:width .3s}.small-muted{font-size:12px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.badge{border:1px solid var(--line);background:#faf9ff;border-radius:13px;padding:9px 11px;font-size:12px;font-weight:850}.badge.locked{opacity:.42;filter:grayscale(1)}
+.favorites-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.favorite-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fcfbff;border-radius:15px;padding:12px}.favorite-item .emoji{font-size:25px}.favorite-item strong{display:block;font-size:13px}.favorite-item small{color:var(--muted)}.favorite-item button{margin-left:auto;border:0;background:transparent;color:#a83c70;font-size:18px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}.footer{padding:35px 0 45px;text-align:center;color:var(--muted);font-size:13px}.footer strong{color:var(--purple)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#292442;color:#fff;border-radius:99px;padding:12px 18px;font-size:14px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+body.dark{--bg:#171528;--surface:#24213a;--ink:#f5f2ff;--muted:#b5b0cc;--line:#3b3657;--shadow:0 16px 45px #0003;background:radial-gradient(circle at 10% 0%,#39243c 0,transparent 28%),radial-gradient(circle at 95% 12%,#1c3547 0,transparent 30%),var(--bg)}body.dark .panel{border-color:#302b49}body.dark .field select,body.dark .icon-btn,body.dark .favorite-item{background:#302b49;color:var(--ink);border-color:var(--line)}body.dark .quest-result{background:linear-gradient(135deg,#30294c,#442b43);border-color:#51416f}body.dark .quest-result p,body.dark .daily-card p{color:#d2cce4}body.dark .chip,body.dark .favorite-item{background:#302b49;color:var(--ink)}body.dark .daily-card{background:linear-gradient(135deg,#4b3b29,#393044);border-color:#5a4933}body.dark .stat,body.dark .badge{background:#302b49;border-color:var(--line)}body.dark .secondary{background:#4a2c43;color:#ffc4dc}body.dark .quiet{background:#393251;color:#d4caff}
+@media(max-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-grid{grid-template-columns:1fr}.hero{border-radius:26px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:480px){.wrap{width:min(100% - 24px,1100px)}.topbar{padding:14px 0}.brand{font-size:18px}.hero{padding:29px 23px}.hero h1{letter-spacing:-2px}.filters{grid-template-columns:1fr}.generate-row{flex-direction:column}.quest-actions{flex-direction:column}.quest-actions button{width:100%}.favorites-list{grid-template-columns:1fr}.stats-grid{gap:6px}.stat{padding:11px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">✨ TinyQuest</div>
-  <p>Turn your free time into little adventures!</p>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="#" aria-label="TinyQuest home"><span class="brand-mark">✦</span><span>TinyQuest</span></a>
+<div class="top-actions"><button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙 Theme</button></div>
 </header>
-
-<main>
-  <section class="card">
-    <h2>🎯 Find your next quest</h2>
-    <p>Choose your mood and let the adventure begin.</p>
-
-    <label for="time">How much time do you have?</label>
-    <select id="time">
-      <option value="5">5 minutes</option>
-      <option value="10">10 minutes</option>
-      <option value="20">20 minutes</option>
-      <option value="30">30 minutes</option>
-    </select>
-
-    <label for="place">Where are you?</label>
-    <select id="place">
-      <option value="any">Anywhere</option>
-      <option value="inside">Indoors</option>
-      <option value="outside">Outdoors</option>
-    </select>
-
-    <label for="people">Who's joining?</label>
-    <select id="people">
-      <option value="any">Anyone</option>
-      <option value="solo">Just me</option>
-      <option value="friends">Friends or family</option>
-    </select>
-
-    <label for="vibe">Choose your vibe</label>
-    <select id="vibe">
-      <option value="any">Surprise me!</option>
-      <option value="creative">Creative 🎨</option>
-      <option value="brainy">Brainy 🧠</option>
-      <option value="silly">Silly 😂</option>
-      <option value="calm">Calm 🌿</option>
-    </select>
-
-    <button class="generate" onclick="generateQuest()">✨ Generate my quest!</button>
-  </section>
-
-  <section class="card quest hidden" id="questCard" aria-live="polite">
-    <div class="quest-emoji" id="questEmoji">🎨</div>
-    <h2 id="questTitle">Your quest</h2>
-    <p id="questDescription"></p>
-    <span class="pill" id="questTime"></span>
-    <span class="pill" id="questPlace"></span>
-    <div class="actions" style="margin-top:20px">
-      <button onclick="completeQuest()">✅ I did it!</button>
-      <button class="secondary" onclick="shareQuest()">📤 Share quest</button>
-    </div>
-  </section>
-
-  <section class="card daily">
-    <h2>🌟 Today's featured quest</h2>
-    <h3 id="dailyTitle"></h3>
-    <p id="dailyDescription"></p>
-    <span class="pill" id="dailyTime"></span>
-  </section>
-
-  <section class="card">
-    <h2>🏆 Your progress</h2>
-    <div class="stats">
-      <div><strong id="completed">0</strong>Quests done</div>
-      <div><strong id="level">1</strong>Level</div>
-    </div>
-    <h3>My badges</h3>
-    <div class="badges" id="badges"></div>
-  </section>
-</main>
-
-<footer>Made with 💜 by TinyQuest · Every little adventure counts!</footer>
-
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">A little spark for your day</div>
+<h1>Your free time.<br>Your next adventure.</h1>
+<p>Pick your vibe, set your time, and get a mini-challenge worth doing. Big main-character energy, tiny commitment.</p>
+<div class="hero-note">✦ Free to explore&nbsp; · &nbsp;No account needed</div>
+</div>
+</section>
+<div class="section-head"><div><h2>Build your quest</h2><p>Make it fit your time, mood, and crew.</p></div></div>
+<section class="panel">
+<div class="filters">
+<div class="field"><label for="age">What age group?</label><select id="age"><option value="all">Any age</option><option value="8-12">Ages 8–12</option><option value="13-15">Ages 13–15</option><option value="16-19">Ages 16–19</option></select></div>
+<div class="field"><label for="time">How much time?</label><select id="time"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">90 minutes</option></select></div>
+<div class="field"><label for="place">Where are you?</label><select id="place"><option value="any">Anywhere</option><option value="inside">Indoors</option><option value="outside">Outdoors</option></select></div>
+<div class="field"><label for="people">Who's joining?</label><select id="people"><option value="any">Anyone</option><option value="solo">Just me</option><option value="friends">Friends or family</option></select></div>
+<div class="field"><label for="vibe">What's your vibe?</label><select id="vibe"><option value="any">Surprise me</option><option value="creative">Creative 🎨</option><option value="brainy">Brainy 🧠</option><option value="social">Social 🫶</option><option value="active">Active ⚡</option><option value="calm">Chill 🌿</option><option value="silly">Chaotic good 😂</option></select></div>
+<div class="field"><label for="category">Pick a category</label><select id="category"><option value="any">Anything goes</option><option value="create">Make something</option><option value="learn">Learn something</option><option value="connect">Connect with people</option><option value="move">Move around</option><option value="explore">Explore</option><option value="reset">Reset & recharge</option></select></div>
+</div>
+<div class="generate-row"><button class="primary" id="generateBtn" type="button">✦ Find my quest</button><button class="quiet" id="surpriseBtn" type="button">🎲 Surprise me</button></div>
+<div class="quest-result" id="questResult" aria-live="polite">
+<div class="quest-top"><div class="quest-emoji" id="resultEmoji">✨</div><button class="favorite-toggle" id="favoriteBtn" type="button" aria-label="Save this quest">♡</button></div>
+<h3 id="resultTitle">Your next quest</h3><p id="resultDesc"></p>
+<div class="chips"><span class="chip" id="resultTime"></span><span class="chip" id="resultAge"></span><span class="chip" id="resultCategory"></span></div>
+<div class="quest-actions"><button class="primary" id="completeBtn" type="button">✓ I did it — earn XP</button><button class="secondary" id="shareBtn" type="button">↗ Share quest</button><button class="quiet" id="anotherBtn" type="button">↻ Another one</button></div>
+</div>
+</section>
+<div class="section-head"><div><h2>Today's little spotlight</h2><p>A fresh idea to get you started.</p></div></div>
+<section class="feature-grid">
+<article class="panel daily-card"><div class="eyebrow" style="color:#9a712a">✦ Daily spotlight</div><h3 id="dailyTitle">Loading today's quest…</h3><p id="dailyDesc"></p><div class="chips"><span class="chip" id="dailyTime"></span><span class="chip" id="dailyCategory"></span></div><button class="primary" id="dailyBtn" type="button">Try today's quest →</button></article>
+<article class="panel"><div class="section-head" style="margin:0 0 15px"><div><h2>Your adventure stats</h2><p>Every quest counts.</p></div></div><div class="stats-grid"><div class="stat"><strong id="xp">0</strong><span>Total XP</span></div><div class="stat"><strong id="level">1</strong><span>Level</span></div><div class="stat"><strong id="streak">0</strong><span>Day streak</span></div></div><div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div><div class="small-muted" id="nextLevel">Earn XP to reach your next level.</div><div class="badges" id="badges"></div></article>
+</section>
+<div class="section-head"><div><h2>Your saved quests</h2><p>Keep the ones you want to try later.</p></div></div>
+<section class="panel"><div class="favorites-list" id="favoritesList"><p class="empty">No saved quests yet. Tap the ♡ on a quest to keep it here.</p></div></section>
+<footer class="footer"><strong>TinyQuest</strong> is a little reminder that fun doesn't have to be complicated.<br>Made for curious minds. Keep it kind, keep it safe, make it yours. ✨</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const quests = [
- {title:"Color Hunt",emoji:"🌈",desc:"Find five things around you that are the same color. Can you find them all?",time:5,place:"inside",people:"solo",vibe:"creative"},
- {title:"Silly Story",emoji:"😂",desc:"Make up a funny story using three random objects near you.",time:10,place:"any",people:"any",vibe:"silly"},
- {title:"Mini Masterpiece",emoji:"🎨",desc:"Draw a picture using only circles, squares, and triangles.",time:10,place:"inside",people:"solo",vibe:"creative"},
- {title:"Cloud Watcher",emoji:"☁️",desc:"Look at the clouds and imagine what shapes or creatures you can see.",time:10,place:"outside",people:"solo",vibe:"calm"},
- {title:"Memory Challenge",emoji:"🧠",desc:"Look at ten objects for thirty seconds. Look away and see how many you remember.",time:10,place:"any",people:"any",vibe:"brainy"},
- {title:"Dance Break",emoji:"💃",desc:"Put on a favorite song and invent your own silly dance moves.",time:5,place:"inside",people:"any",vibe:"silly"},
- {title:"Nature Detective",emoji:"🍃",desc:"Find five interesting natural things outside. Leave everything where you found it.",time:20,place:"outside",people:"any",vibe:"brainy"},
- {title:"Paper Tower",emoji:"🏗️",desc:"Build the tallest tower you can using only paper. No tape allowed!",time:10,place:"inside",people:"solo",vibe:"creative"},
- {title:"Kindness Quest",emoji:"💛",desc:"Do one thoughtful thing to make someone's day a little brighter.",time:10,place:"any",people:"any",vibe:"calm"},
- {title:"Word Wizard",emoji:"📚",desc:"Think of ten words that start with the same letter in one minute.",time:5,place:"any",people:"solo",vibe:"brainy"},
- {title:"Photo Adventure",emoji:"📸",desc:"Take three creative photos of interesting patterns or colors.",time:20,place:"any",people:"solo",vibe:"creative"},
- {title:"Riddle Time",emoji:"❓",desc:"Invent a riddle and challenge someone to solve it.",time:10,place:"any",people:"friends",vibe:"brainy"},
- {title:"Dream Room",emoji:"🏡",desc:"Sketch your dream room and add five fun details.",time:20,place:"inside",people:"solo",vibe:"creative"},
- {title:"Animal Moves",emoji:"🐸",desc:"Take turns acting like different animals while everyone guesses.",time:10,place:"any",people:"friends",vibe:"silly"},
- {title:"Quiet Minute",emoji:"🌿",desc:"Take a peaceful break. Notice five things you can see and hear.",time:5,place:"any",people:"solo",vibe:"calm"},
- {title:"Alphabet Race",emoji:"🔤",desc:"Find an object for as many letters of the alphabet as you can.",time:20,place:"any",people:"friends",vibe:"brainy"},
- {title:"Outside Sketch",emoji:"✏️",desc:"Find something interesting outside and draw it in your own style.",time:20,place:"outside",people:"solo",vibe:"creative"},
- {title:"Joke Creator",emoji:"🤣",desc:"Make up three original jokes and share your favorite one.",time:10,place:"any",people:"any",vibe:"silly"},
- {title:"Mini Adventure",emoji:"🧭",desc:"Explore a familiar outdoor area with a grown-up's permission. Notice something new.",time:30,place:"outside",people:"any",vibe:"calm"},
- {title:"Puzzle Maker",emoji:"🧩",desc:"Create a little puzzle or brain teaser for someone to solve.",time:20,place:"inside",people:"solo",vibe:"brainy"}
+{title:"Make a Tiny Film",emoji:"🎬",desc:"Create a 30–60 second mini-film about an ordinary object. Give it a dramatic beginning, plot twist, and ending.",min:30,max:19,place:"inside",people:"any",vibe:"creative",cat:"create",age:"13+"},
+{title:"Playlist With a Plot",emoji:"🎧",desc:"Build a five-song playlist that tells a story without explaining the story. Give it a title like it's a movie soundtrack.",min:15,max:19,place:"any",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"The 20-Minute Skill Sprint",emoji:"⚡",desc:"Choose a small skill you've always wanted to try. Spend 20 focused minutes learning the basics, then show what you figured out.",min:20,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Design a Dream Brand",emoji:"🪄",desc:"Invent a brand for something completely made up. Create its name, logo idea, tagline, and three products.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Photo Story: Six Frames",emoji:"📸",desc:"Tell a tiny story using six photos of details around your home or a familiar public place. No faces needed.",min:25,max:19,place:"any",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Debate Both Sides",emoji:"🧠",desc:"Pick a harmless debate topic. Write three convincing points for each side, even the side you disagree with.",min:15,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Teach Someone a Trick",emoji:"💡",desc:"Learn one useful shortcut, drawing trick, recipe skill, or study technique. Teach it to someone in under five minutes.",min:20,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"The Local Detail Hunt",emoji:"🔎",desc:"On a normal, permitted walk with a trusted person or in a familiar safe place, find five details you've never noticed before.",min:25,max:19,place:"outside",people:"any",vibe:"explore",cat:"explore",age:"13+"},
+{title:"Future You Postcard",emoji:"💌",desc:"Write a postcard to yourself one year from now. Include what you're curious about, what you hope to try, and one reminder.",min:15,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Build a Mini Website Plan",emoji:"💻",desc:"Sketch a one-page website for an imaginary project. Decide its audience, headline, three sections, and one standout feature.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"No-Scroll Reset",emoji:"🌿",desc:"Take 20 minutes away from scrolling. Stretch, get a drink of water, look outside, or do something relaxing you enjoy.",min:20,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Ask Better Questions",emoji:"🗣️",desc:"Have a conversation with someone you know. Ask three thoughtful questions you wouldn't normally think to ask.",min:15,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Make a One-Pan Snack",emoji:"🥪",desc:"With permission and appropriate kitchen supervision, make a simple snack and give it a fun menu name.",min:20,max:19,place:"inside",people:"any",vibe:"creative",cat:"create",age:"13+"},
+{title:"Remix Your Space",emoji:"🪴",desc:"Refresh one small corner of your room using only things you already own. Take a before-and-after photo if you like.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Mystery Topic Deep Dive",emoji:"🌎",desc:"Pick a topic you know almost nothing about. Spend 20 minutes learning from reliable sources and write down three surprising facts.",min:25,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Micro-Workout Mix",emoji:"🏃",desc:"Create a short playlist for a comfortable movement break. Move at your own pace and take breaks whenever you want.",min:15,max:19,place:"any",people:"any",vibe:"active",cat:"move",age:"13+"},
+{title:"Invent a Party Game",emoji:"🎲",desc:"Create a simple game that needs no special equipment. Write the rules in five sentences and test it with someone.",min:30,max:19,place:"any",people:"friends",vibe:"social",cat:"create",age:"13+"},
+{title:"The Kind Message",emoji:"💛",desc:"Send a genuine, pressure-free message to someone you appreciate. Be specific about something you value about them.",min:5,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"One-Page Zine",emoji:"📰",desc:"Fold a sheet of paper into a tiny zine. Fill it with a theme, doodles, mini-reviews, recommendations, or a short story.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Learn a Phrase",emoji:"🌐",desc:"Learn five useful phrases in a language you've been curious about. Practice saying them and note when you'd use each one.",min:15,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Soundtrack for Today",emoji:"🎼",desc:"Choose three songs that match your day: the opening scene, the plot twist, and the end credits.",min:10,max:19,place:"any",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Board Game Designer",emoji:"♟️",desc:"Design a paper prototype for a tiny board game. Create a goal, a few rules, and one surprising twist.",min:45,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"create",age:"13+"},
+{title:"Neighborhood Color Palette",emoji:"🎨",desc:"Notice a color combination in a familiar place. Make a five-color palette using drawings, photos, or color names.",min:20,max:19,place:"outside",people:"any",vibe:"explore",cat:"explore",age:"13+"},
+{title:"Make a Helpful Checklist",emoji:"✅",desc:"Create a simple checklist that would make a routine easier for you or someone at home. Keep it short and useful.",min:15,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"create",age:"13+"},
+{title:"Mini Podcast Episode",emoji:"🎙️",desc:"Record a private two-minute audio episode about a topic you love. Give it an intro, three points, and an outro. Sharing is optional.",min:20,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Plan a Dream Day Out",emoji:"🗺️",desc:"Plan a fun, realistic day out in your area. Pick three public places, estimate travel time, and make a pretend budget.",min:30,max:19,place:"any",people:"any",vibe:"explore",cat:"explore",age:"13+"},
+{title:"The 10-Minute Tidy Remix",emoji:"🧺",desc:"Choose one small area and reset it for ten minutes. Put on music and stop when the timer ends.",min:10,max:19,place:"inside",people:"solo",vibe:"active",cat:"reset",age:"13+"},
+{title:"Write a Plot Twist",emoji:"📖",desc:"Write a short scene that starts with a normal day and ends with an unexpected but funny reveal.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Curiosity Conversation",emoji:"✨",desc:"Ask a friend or family member about a hobby they enjoy. Let them teach you one small thing about it.",min:15,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Stretch & Reset",emoji:"🧘",desc:"Take a gentle movement break with a few comfortable stretches. Skip anything that doesn't feel right for you.",min:5,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Make a Tiny Tutorial",emoji:"📱",desc:"Create a short step-by-step tutorial for something you know how to do. It can be written, drawn, or recorded privately.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Mystery Object Challenge",emoji:"🧩",desc:"Pick an ordinary object and list ten unusual ways it could be useful in a fictional world.",min:10,max:19,place:"inside",people:"any",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Mini Bucket List",emoji:"🌟",desc:"Write ten experiences you'd like to try someday. Mix tiny, achievable ideas with big imaginative ones.",min:15,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Design a Dream Café",emoji:"☕",desc:"Invent a café concept. Name it, design its vibe, create a three-item menu, and choose its signature detail.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Friendly Trivia Night",emoji:"🏆",desc:"Write five trivia questions about a topic you love and challenge someone to answer them.",min:20,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Try a New Recipe Idea",emoji:"🍓",desc:"Find a simple recipe you'd like to try another day. Check the ingredients and ask a grown-up before using kitchen equipment.",min:15,max:19,place:"inside",people:"any",vibe:"creative",cat:"learn",age:"13+"},
+{title:"Create a Personal Logo",emoji:"✒️",desc:"Design a symbol that represents a hobby, a value, or a project you care about. Try three different versions.",min:20,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Walk-and-Notice",emoji:"🚶",desc:"Take a comfortable walk in a familiar, safe public area with permission. Notice the sounds, colors, and small details around you.",min:15,max:19,place:"outside",people:"any",vibe:"active",cat:"move",age:"13+"},
+{title:"Make a Compliment Chain",emoji:"🌼",desc:"Start a kindness chain by giving someone a sincere compliment. Invite them to pass along a kind word if they want.",min:10,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Create a Tiny Comic",emoji:"💬",desc:"Draw a four-panel comic about a character facing a very small but dramatic problem.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Brain Dump & Sort",emoji:"📝",desc:"Write down everything on your mind for five minutes, then circle one small thing you can do today and one thing that can wait.",min:10,max:19,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Make a Paper Prototype",emoji:"📐",desc:"Sketch an app or invention that solves a tiny everyday problem. Label the main parts and explain how it works.",min:45,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"create",age:"13+"},
+{title:"Learn a Card Trick",emoji:"🃏",desc:"Find a beginner-friendly card trick from a trusted source, practice it, and see if you can surprise someone.",min:25,max:19,place:"inside",people:"any",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Themed Photo Walk",emoji:"📷",desc:"Choose a theme like circles, shadows, or bright colors. Take a few photos in a familiar safe area with permission.",min:30,max:19,place:"outside",people:"any",vibe:"explore",cat:"explore",age:"13+"},
+{title:"Make a Celebration Plan",emoji:"🎉",desc:"Plan a low-cost mini celebration for an ordinary win. Think of a playlist, snack idea, and one fun activity.",min:20,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Learn Something From a Grown-Up",emoji:"🛠️",desc:"Ask a trusted adult to show you a practical skill they know. Try it together if it's safe and appropriate.",min:30,max:19,place:"any",people:"friends",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Mood Board",emoji:"🖼️",desc:"Create a mood board for a project, room, story, or imaginary trip using colors, words, and sketches.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Five-Minute Fresh Air",emoji:"🌤️",desc:"Step outside in a safe, familiar spot with permission. Take a few slow breaths and notice the weather.",min:5,max:19,place:"outside",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Make a Mini Museum",emoji:"🏛️",desc:"Choose five ordinary objects and arrange them as a tiny museum exhibit. Give each one a funny or interesting label.",min:25,max:19,place:"inside",people:"any",vibe:"creative",cat:"create",age:"13+"},
+{title:"Invent a New Holiday",emoji:"🎈",desc:"Create a holiday that should exist. Pick its name, three traditions, a snack, and the perfect soundtrack.",min:15,max:19,place:"any",people:"any",vibe:"silly",cat:"create",age:"13+"},
+{title:"The Compliment Interview",emoji:"🎤",desc:"Ask someone you know what they're proud of learning recently. Listen, then share something you're learning too.",min:15,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Make a 30-Minute Focus Zone",emoji:"⏳",desc:"Pick one small task, clear a comfortable workspace, and focus for 25 minutes. Take a break afterward.",min:30,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Build a Blanket Reading Nook",emoji:"📚",desc:"Make a cozy reading spot with things you already have, then spend a little time with a book or comic.",min:20,max:19,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Make a Tiny Travel Guide",emoji:"🧭",desc:"Create a guide to a place you know well. Include three favorite details, a helpful tip, and a sketch map.",min:45,max:19,place:"any",people:"solo",vibe:"creative",cat:"explore",age:"13+"},
+{title:"Create a Question Jar",emoji:"❔",desc:"Write ten fun conversation questions on scraps of paper. Put them in a jar or bowl for your next hangout.",min:15,max:19,place:"inside",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Learn the Story Behind a Song",emoji:"🎵",desc:"Choose a song you like and research its background using reliable sources. Write down one thing you didn't know.",min:20,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Create a Mini Scavenger Hunt",emoji:"🕵️",desc:"Make a list of six things someone can find around a room or familiar yard. Keep clues simple and safe.",min:20,max:19,place:"any",people:"friends",vibe:"social",cat:"explore",age:"13+"},
+{title:"Make a Tiny Gratitude List",emoji:"☀️",desc:"Write down three specific things that made today a little better. They can be tiny, ordinary moments.",min:5,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Design Your Own Board Game Card",emoji:"🃏",desc:"Create one special card for a pretend board game. Give it a name, an effect, and a fun illustration.",min:15,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Teach a Pet a Simple Cue",emoji:"🐾",desc:"If you have a pet, practice a familiar, positive-reinforcement cue for a few minutes. Keep it gentle and stop if your pet isn't interested.",min:10,max:19,place:"inside",people:"any",vibe:"calm",cat:"connect",age:"13+"},
+{title:"Make a Mini Nature Journal",emoji:"🌱",desc:"Observe a plant, tree, or patch of sky from a safe spot. Sketch it and write three details you notice.",min:20,max:19,place:"outside",people:"solo",vibe:"calm",cat:"explore",age:"13+"},
+{title:"Invent a Helpful Gadget",emoji:"🔧",desc:"Imagine a gadget that solves an everyday annoyance. Draw it, name it, and explain how it would work.",min:25,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"create",age:"13+"},
+{title:"Make a Weekend Micro-Plan",emoji:"🗓️",desc:"Choose one fun thing, one useful thing, and one restful thing you'd like to make time for this weekend.",min:10,max:19,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Create a Two-Person Quiz",emoji:"🤝",desc:"Write a five-question quiz about a shared interest and see how many answers you both know.",min:20,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Try a New Drawing Style",emoji:"🖍️",desc:"Pick an object nearby and draw it in three different styles: minimalist, comic, and abstract.",min:25,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Make a Tiny Documentary",emoji:"🎥",desc:"Choose a harmless everyday subject and plan a one-minute documentary. Write the opening narration and three shots.",min:45,max:19,place:"any",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Plan a Screen-Free Hangout",emoji:"🧃",desc:"Come up with three easy activities for a relaxed hangout with friends or family. Ask what everyone would enjoy.",min:15,max:19,place:"any",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Try a Logic Puzzle",emoji:"🧩",desc:"Find a beginner logic puzzle from a trusted source. Give it a proper try, then explain how you solved it.",min:20,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Mini Vision Map",emoji:"🗺️",desc:"Draw a map of things you want to explore: skills, places, hobbies, and experiences. No deadlines required.",min:25,max:19,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Build a Paper Bridge",emoji:"🌉",desc:"Use paper and a few books as supports to design a small bridge. Test it with lightweight objects and redesign it.",min:25,max:19,place:"inside",people:"any",vibe:"brainy",cat:"create",age:"13+"},
+{title:"Write a Tiny Mystery",emoji:"🕵️",desc:"Write a short mystery with three clues and a solution the reader can figure out. Keep it playful, not scary.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Create a Family Trivia Round",emoji:"🏡",desc:"Make five friendly trivia questions about shared memories, favorite foods, or fun facts. Let people skip anything personal.",min:20,max:19,place:"inside",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"Make a Mini Art Gallery",emoji:"🖼️",desc:"Choose three things you've made or draw three new pieces. Give each a title and arrange a tiny gallery at home.",min:45,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Learn a Keyboard Shortcut",emoji:"⌨️",desc:"Find and practice five useful keyboard shortcuts for an app you already use. Notice which one saves the most time.",min:10,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a Tiny Compliment Poster",emoji:"🌈",desc:"Design a cheerful mini poster with a kind message. Put it somewhere appropriate at home or give it to someone.",min:15,max:19,place:"inside",people:"solo",vibe:"creative",cat:"connect",age:"13+"},
+{title:"Choose Your Own Adventure",emoji:"📚",desc:"Write the opening of a story with two choices. Write a different outcome for each choice, then add another decision.",min:45,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Make a Calm Corner Playlist",emoji:"🎹",desc:"Build a short playlist for relaxing, reading, or focusing. Pick a title and choose a good opening track.",min:15,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Try a Beginner Dance Tutorial",emoji:"🕺",desc:"Choose a beginner-friendly dance tutorial and try a few steps in a comfortable space. Take breaks whenever you want.",min:20,max:19,place:"inside",people:"any",vibe:"active",cat:"move",age:"13+"},
+{title:"Make a Mini Invention Pitch",emoji:"🚀",desc:"Pitch an imaginary invention in 60 seconds. Explain the problem, your idea, and why someone might love it.",min:20,max:19,place:"any",people:"any",vibe:"creative",cat:"create",age:"13+"},
+{title:"Explore a Museum Online",emoji:"🏺",desc:"Visit a reputable museum's online collection and choose one object. Learn what it is, where it came from, and why it's interesting.",min:30,max:19,place:"inside",people:"solo",vibe:"explore",cat:"learn",age:"13+"},
+{title:"Create a Mini Tournament",emoji:"🏅",desc:"Invent a friendly tournament with a few silly rounds: paper-plane design, trivia, drawing, or another safe activity.",min:30,max:19,place:"inside",people:"friends",vibe:"social",cat:"connect",age:"13+"},
+{title:"The 60-Minute Creative Project",emoji:"🧵",desc:"Choose one small creative project you can finish in an hour: a collage, short story, playlist, drawing, or room refresh.",min:60,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Make a Mini Travel Playlist",emoji:"🚆",desc:"Build a playlist for an imaginary trip. Pick a destination, five songs, and one sentence about the mood of the journey.",min:25,max:19,place:"any",people:"solo",vibe:"creative",cat:"explore",age:"13+"},
+{title:"Plan a Kindness Challenge",emoji:"💞",desc:"Think of three small, realistic ways to be helpful this week. Choose one that feels natural and doable.",min:15,max:19,place:"any",people:"any",vibe:"social",cat:"connect",age:"13+"},
+{title:"Make a Personal FAQ",emoji:"❓",desc:"Write five fun, non-private questions about your interests and answer them like a mini profile. Share only if you want.",min:20,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Recreate an Album Cover",emoji:"💿",desc:"Invent a fictional album and recreate its cover using objects, colors, or a drawing. Give the album a name.",min:30,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Make a Mini Science Demo",emoji:"🧪",desc:"Find a safe, household science demonstration from a trusted educational source. Read the safety notes and ask an adult before trying it.",min:30,max:19,place:"inside",people:"any",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Start a Tiny Journal",emoji:"📓",desc:"Write a few lines about something you noticed, learned, or enjoyed today. It doesn't have to be deep or perfect.",min:10,max:19,place:"any",people:"solo",vibe:"calm",cat:"reset",age:"13+"},
+{title:"Invent a New Sport",emoji:"🏸",desc:"Create a simple, safe game using soft objects and clear boundaries. Explain the rules and test it in an open space.",min:30,max:19,place:"outside",people:"friends",vibe:"active",cat:"move",age:"13+"},
+{title:"Make a Mini Recommendation List",emoji:"⭐",desc:"Create a top-five list of books, games, songs, shows, or snacks you enjoy. Add one sentence explaining each pick.",min:15,max:19,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"Design a Better School Day",emoji:"🎒",desc:"Think of one small change that could make a school day smoother. Sketch a practical idea or routine that might help.",min:20,max:19,place:"inside",people:"solo",vibe:"brainy",cat:"learn",age:"13+"},
+{title:"Make a 90-Minute Passion Project",emoji:"🌠",desc:"Spend a relaxed session on something you genuinely enjoy: write, draw, build, learn, organize, or create. Take breaks as needed.",min:90,max:19,place:"any",people:"solo",vibe:"creative",cat:"create",age:"13+"},
+{title:"TinyQuest Junior: Shape Safari",emoji:"🔺",desc:"Find circles, squares, and triangles around you. Count how many of each you can spot.",min:5,max:12,place:"any",people:"any",vibe:"explore",cat:"explore",age:"8-12"},
+{title:"TinyQuest Junior: Paper Creature",emoji:"🐙",desc:"Draw a creature made from three shapes. Give it a name and one superpower.",min:10,max:12,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"8-12"},
+{title:"TinyQuest Junior: Kindness Spark",emoji:"💛",desc:"Think of one kind thing you can do for someone at home. Ask first if it involves their things.",min:5,max:12,place:"any",people:"any",vibe:"social",cat:"connect",age:"8-12"},
+{title:"TinyQuest Junior: Silly Soundtrack",emoji:"🎵",desc:"Make up a silly song about an everyday object. Perform it for someone if you want.",min:10,max:12,place:"inside",people:"any",vibe:"silly",cat:"create",age:"8-12"},
+{title:"TinyQuest Junior: Nature Notes",emoji:"🍀",desc:"From a safe spot, draw a leaf, cloud, or flower you can see. Add three details.",min:15,max:12,place:"outside",people:"any",vibe:"calm",cat:"explore",age:"8-12"},
+{title:"TinyQuest Junior: Memory Mix",emoji:"🧠",desc:"Look at eight safe household objects for 20 seconds. Turn away and see how many you remember.",min:5,max:12,place:"inside",people:"any",vibe:"brainy",cat:"learn",age:"8-12"},
+{title:"TinyQuest Junior: Mini Comic",emoji:"💬",desc:"Draw a three-panel comic about a friendly alien visiting Earth for the first time.",min:20,max:12,place:"inside",people:"solo",vibe:"creative",cat:"create",age:"8-12"},
+{title:"TinyQuest Junior: Dance Party",emoji:"🪩",desc:"Pick a favorite song and make up three fun dance moves in a clear space.",min:5,max:12,place:"inside",people:"any",vibe:"active",cat:"move",age:"8-12"},
+{title:"TinyQuest Junior: Riddle Maker",emoji:"❔",desc:"Make up a simple riddle about an animal, food, or object and see if someone can guess it.",min:15,max:12,place:"any",people:"friends",vibe:"brainy",cat:"connect",age:"8-12"},
+{title:"TinyQuest Junior: Cozy Reading Fort",emoji:"🏕️",desc:"With permission, make a cozy reading spot using pillows and blankets. Read or look at a book for a little while.",min:20,max:12,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"8-12"}
 ];
 
+const $ = id => document.getElementById(id);
+const STORAGE = "tinyquest_v2_state";
+let state = {xp:0,completed:0,streak:0,lastDay:"",favorites:[],history:[]};
 let currentQuest = null;
-let completedCount = Number(localStorage.getItem("tqCompleted") || 0);
-
-function generateQuest() {
- const time = Number(document.getElementById("time").value);
- const place = document.getElementById("place").value;
- const people = document.getElementById("people").value;
- const vibe = document.getElementById("vibe").value;
-
- const matches = quests.filter(q =>
-   q.time <= time &&
-   (place === "any" || q.place === "any" || q.place === place) &&
-   (people === "any" || q.people === "any" || q.people === people) &&
-   (vibe === "any" || q.vibe === vibe)
- );
-
- if (!matches.length) {
-   alert("No quests match those choices yet. Try changing a filter!");
-   return;
- }
-
- currentQuest = matches[Math.floor(Math.random()*matches.length)];
- document.getElementById("questEmoji").textContent = currentQuest.emoji;
- document.getElementById("questTitle").textContent = currentQuest.title;
- document.getElementById("questDescription").textContent = currentQuest.desc;
- document.getElementById("questTime").textContent = currentQuest.time+" minutes";
- document.getElementById("questPlace").textContent =
-   currentQuest.place === "any" ? "Anywhere" : currentQuest.place;
- document.getElementById("questCard").classList.remove("hidden");
-}
-
-function completeQuest() {
- if (!currentQuest) return;
- completedCount++;
- localStorage.setItem("tqCompleted",completedCount);
- updateProgress();
- alert("Quest completed! You're awesome! 🎉");
- currentQuest = null;
- document.getElementById("questCard").classList.add("hidden");
-}
-
-async function shareQuest() {
- if (!currentQuest) return;
- const message = "✨ My TinyQuest: "+currentQuest.title+"\n"+currentQuest.desc+"\nTry TinyQuest!";
- try {
-   if (navigator.share) await navigator.share({title:"TinyQuest",text:message});
-   else {
-     await navigator.clipboard.writeText(message);
-     alert("Quest copied! You can paste it anywhere.");
-   }
- } catch(e) {
-   if (e.name !== "AbortError") alert("Sharing isn't available right now.");
- }
-}
-
-function updateProgress() {
- document.getElementById("completed").textContent = completedCount;
- document.getElementById("level").textContent = Math.floor(completedCount/5)+1;
- const milestones = [
-   {n:1,label:"🌱 First Quest"},
-   {n:5,label:"⭐ Quest Explorer"},
-   {n:10,label:"🏆 Quest Champion"},
-   {n:25,label:"🚀 Adventure Legend"}
- ];
- document.getElementById("badges").innerHTML = milestones.map(b =>
-   `<span class="badge ${completedCount>=b.n?"":"locked"}">${b.label} ${completedCount>=b.n?"✓":"🔒"}</span>`
- ).join("");
-}
-
-function showDailyQuest() {
- const day = Math.floor(Date.now()/86400000);
- const q = quests[day % quests.length];
- document.getElementById("dailyTitle").textContent = q.emoji+" "+q.title;
- document.getElementById("dailyDescription").textContent = q.desc;
- document.getElementById("dailyTime").textContent = q.time+" minutes";
-}
-
-showDailyQuest();
-updateProgress();
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];}catch(e){}}
+function saveState(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){showToast("Your browser couldn't save progress.");}}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function yesterdayKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),2400);}
+function ageMatch(q,age){if(age==="all")return true;if(q.age==="13+")return age!=="8-12";return q.age===age;}
+function matchesFilters(q,opts){return q.min<=opts.time&&ageMatch(q,opts.age)&&(opts.place==="any"||q.place==="any"||q.place===opts.place)&&(opts.people==="any"||q.people==="any"||q.people===opts.people)&&(opts.vibe==="any"||q.vibe===opts.vibe)&&(opts.category==="any"||q.cat===opts.category);}
+function getOptions(){return{age:$("age").value,time:Number($("time").value),place:$("place").value,people:$("people").value,vibe:$("vibe").value,category:$("category").value};}
+function generateQuest(surprise){const opts=getOptions();if(surprise){opts.vibe="any";opts.category="any";opts.place="any";opts.people="any";$("vibe").value="any";$("category").value="any";$("place").value="any";$("people").value="any";}
+let pool=quests.filter(q=>matchesFilters(q,opts));if(!pool.length){showToast("No match yet — try a longer time or another vibe.");return;}
+const fresh=pool.filter(q=>!state.history.includes(q.title));if(fresh.length)pool=fresh;currentQuest=pool[Math.floor(Math.random()*pool.length)];renderQuest();}
+function renderQuest(){if(!currentQuest)return;$("resultEmoji").textContent=currentQuest.emoji;$("resultTitle").textContent=currentQuest.title;$("resultDesc").textContent=currentQuest.desc;$("resultTime").textContent=currentQuest.min+" min";$("resultAge").textContent=currentQuest.age==="13+"?"Teen-friendly":currentQuest.age==="8-12"?"Ages 8–12":"All ages";$("resultCategory").textContent=categoryName(currentQuest.cat);$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";$("favoriteBtn").setAttribute("aria-label",state.favorites.includes(currentQuest.title)?"Remove from saved quests":"Save this quest");$("questResult").classList.add("show");$("questResult").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function categoryName(cat){return({create:"Make something",learn:"Learn something",connect:"Connect",move:"Move",explore:"Explore",reset:"Reset & recharge"})[cat]||"Quest";}
+function completeQuest(){if(!currentQuest)return;state.completed++;state.xp+=currentQuest.min>=45?30:currentQuest.min>=20?20:10;const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);saveState();renderStats();showToast("Quest complete! XP earned. You're on a roll! ✨");currentQuest=null;$("questResult").classList.remove("show");}
+function toggleFavorite(){if(!currentQuest)return;const i=state.favorites.indexOf(currentQuest.title);if(i>=0){state.favorites.splice(i,1);showToast("Removed from saved quests.");}else{state.favorites.unshift(currentQuest.title);showToast("Saved for later! ♥");}saveState();$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";renderFavorites();}
+async function shareQuest(){if(!currentQuest)return;const text="My TinyQuest: "+currentQuest.title+" — "+currentQuest.desc+" Try it: "+location.href;try{if(navigator.share){await navigator.share({title:"TinyQuest quest",text:text,url:location.href});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);showToast("Quest copied — share it anywhere!");}else{showToast("Sharing isn't available in this browser.");}}catch(e){if(e.name!=="AbortError")showToast("Couldn't share just now.");}}
+function renderStats(){const level=Math.floor(state.xp/100)+1;const within=state.xp%100;$("xp").textContent=state.xp;$("level").textContent=level;$("streak").textContent=state.streak;$("levelProgress").style.width=within+"%";$("nextLevel").textContent=(100-within)+" XP to level "+(level+1)+" · "+state.completed+" quests completed";const list=[{n:1,label:"🌱 First Spark"},{n:5,label:"⭐ Quest Explorer"},{n:10,label:"🏆 Quest Champion"},{n:25,label:"🚀 Adventure Legend"},{n:50,label:"💎 Quest Icon"}];$("badges").innerHTML=list.map(b=>'<span class="badge '+(state.completed>=b.n?"":"locked")+'">'+b.label+(state.completed>=b.n?" ✓":" 🔒")+"</span>").join("");}
+function renderFavorites(){const box=$("favoritesList");if(!state.favorites.length){box.innerHTML='<p class="empty">No saved quests yet. Tap the ♡ on a quest to keep it here.</p>';return;}box.innerHTML="";state.favorites.forEach(title=>{const q=quests.find(x=>x.title===title);if(!q)return;const item=document.createElement("div");item.className="favorite-item";const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=q.emoji;const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=q.title;const small=document.createElement("small");small.textContent=q.min+" min · "+categoryName(q.cat);info.append(strong,small);const btn=document.createElement("button");btn.type="button";btn.textContent="×";btn.setAttribute("aria-label","Remove "+q.title);btn.addEventListener("click",()=>{state.favorites=state.favorites.filter(x=>x!==q.title);saveState();renderFavorites();});item.append(emoji,info,btn);box.append(item);});}
+function showDaily(){const day=Math.floor(Date.now()/86400000);const q=quests.filter(x=>x.age==="13+")[day%quests.filter(x=>x.age==="13+").length];$("dailyTitle").textContent=q.emoji+" "+q.title;$("dailyDesc").textContent=q.desc;$("dailyTime").textContent=q.min+" minutes";$("dailyCategory").textContent=categoryName(q.cat);$("dailyBtn").onclick=()=>{currentQuest=q;renderQuest();};}
+$("generateBtn").addEventListener("click",()=>generateQuest(false));$("surpriseBtn").addEventListener("click",()=>generateQuest(true));$("anotherBtn").addEventListener("click",()=>generateQuest(false));$("completeBtn").addEventListener("click",completeQuest);$("favoriteBtn").addEventListener("click",toggleFavorite);$("shareBtn").addEventListener("click",shareQuest);
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀️ Theme":"🌙 Theme";try{localStorage.setItem("tq_theme",dark?"dark":"light");}catch(e){}});
+loadState();try{if(localStorage.getItem("tq_theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀️ Theme";}}catch(e){}
+renderStats();renderFavorites();showDaily();
 </script>
 </body>
 </html>
