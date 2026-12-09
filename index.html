@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7664f4">
-<meta name="description" content="Find something fun to do. TinyQuest turns your free time into creative, curious, and memorable mini-adventures.">
-<title>TinyQuest — Make Your Free Time Count</title>
+<meta name="description" content="Explore 1,000+ free TinyQuest ideas. Find creative, curious, and memorable mini-adventures for your time, mood, and age group.">
+<title>TinyQuest — 1,000+ Quests to Explore</title>
 <style>
 :root{--bg:#f7f5ff;--surface:#fff;--ink:#24213d;--muted:#77748e;--purple:#7664f4;--purple2:#a18bff;--pink:#ff83b5;--yellow:#ffdc75;--mint:#9ce8d1;--line:#ebe8f7;--shadow:0 16px 45px rgba(61,47,130,.10);--radius:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#fce8f2 0,transparent 28%),radial-gradient(circle at 95% 12%,#e5f6ff 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
@@ -33,9 +33,9 @@ body.dark{--bg:#171528;--surface:#24213a;--ink:#f5f2ff;--muted:#b5b0cc;--line:#3
 <section class="hero">
 <div class="hero-content">
 <div class="eyebrow">A little spark for your day</div>
-<h1>Your free time.<br>Your next adventure.</h1>
+<h1>1,000+ quests.<br>Endless adventures.</h1>
 <p>Pick your vibe, set your time, and get a mini-challenge worth doing. Big main-character energy, tiny commitment.</p>
-<div class="hero-note">✦ Free to explore&nbsp; · &nbsp;No account needed</div>
+<div class="hero-note">✦ 1,000+ quests to explore&nbsp; · &nbsp;Free · No account needed</div>
 </div>
 </section>
 <div class="section-head"><div><h2>Build your quest</h2><p>Make it fit your time, mood, and crew.</p></div></div>
@@ -171,6 +171,54 @@ const quests = [
 {title:"TinyQuest Junior: Riddle Maker",emoji:"❔",desc:"Make up a simple riddle about an animal, food, or object and see if someone can guess it.",min:15,max:12,place:"any",people:"friends",vibe:"brainy",cat:"connect",age:"8-12"},
 {title:"TinyQuest Junior: Cozy Reading Fort",emoji:"🏕️",desc:"With permission, make a cozy reading spot using pillows and blankets. Read or look at a book for a little while.",min:20,max:12,place:"inside",people:"solo",vibe:"calm",cat:"reset",age:"8-12"}
 ];
+
+/* 898 extra quests: 102 original + 898 new = 1,000 total. */
+const extraQuestThemes = [
+"color palettes","everyday sounds","cloud shapes","favorite snacks","imaginary places","tiny inventions","book covers","movie scenes","music moods","friendly animals",
+"weather patterns","interesting shadows","family stories","school subjects","weekend plans","dream rooms","secret talents","helpful habits","paper airplanes","funny characters",
+"local landmarks","garden details","kitchen tools","desk objects","old photographs","favorite memories","future technology","ocean life","space discoveries","forest ecosystems",
+"board games","word puzzles","riddles","hand lettering","comic strips","short stories","mini museums","recycled materials","cardboard creations","origami shapes",
+"plant life","bird calls","building designs","bridges","maps","travel ideas","healthy routines","study spaces","morning routines","relaxing sounds",
+"colorful outfits","personal playlists","podcast ideas","fictional holidays","made-up sports","new traditions","kind messages","community helpers","good questions","big ideas",
+"simple machines","number patterns","geometry","language learning","new vocabulary","interesting facts","science experiments on paper","history mysteries","art movements","famous inventions",
+"photography angles","close-up textures","nature patterns","seasonal changes","moon phases","constellations","reliable sources","online privacy","digital organization","time management",
+"creative writing prompts","character names","alternate endings","story settings","poster designs","logo concepts","product ideas","business names","app concepts","website features",
+"conversation starters","teamwork skills","gratitude lists","acts of kindness","personal goals","small challenges","memory techniques","brain breaks","room organization","future adventures"
+];
+const extraQuestFormats = [
+{start:"Sketch",emoji:"✏️",desc:"Make a quick sketch inspired by {t}. Add at least five details, then give your creation a title.",min:15,vibe:"creative",cat:"create",place:"inside",people:"solo"},
+{start:"Invent",emoji:"💡",desc:"Imagine a new idea connected to {t}. Write what it does, who it helps, and one detail that makes it special.",min:20,vibe:"creative",cat:"create",place:"any",people:"solo"},
+{start:"Explore",emoji:"🔎",desc:"Look for safe examples of {t} around you or in a book you already have. Record three things you notice.",min:15,vibe:"explore",cat:"explore",place:"any",people:"solo"},
+{start:"Make a mini guide to",emoji:"📚",desc:"Create a short beginner's guide to {t}. Include a title, three useful tips, and one surprising detail.",min:25,vibe:"brainy",cat:"learn",place:"inside",people:"solo"},
+{start:"Tell a story about",emoji:"📖",desc:"Write or tell a short original story inspired by {t}. Give it a beginning, an unexpected moment, and an ending.",min:20,vibe:"creative",cat:"create",place:"any",people:"solo"},
+{start:"Talk about",emoji:"💬",desc:"Share one interesting thought about {t} with a friend or family member. Ask what they think and listen to their answer.",min:10,vibe:"social",cat:"connect",place:"any",people:"friends"},
+{start:"Find patterns in",emoji:"🧩",desc:"Notice repeating shapes, ideas, or details connected to {t}. Write down three patterns and one question you still have.",min:15,vibe:"brainy",cat:"learn",place:"any",people:"solo"},
+{start:"Create a playlist for",emoji:"🎧",desc:"Choose three to five songs that match the mood of {t}. Give the playlist a creative name and explain your first pick.",min:20,vibe:"calm",cat:"create",place:"any",people:"solo"},
+{start:"Reset with",emoji:"🌿",desc:"Take a calm break inspired by {t}. Spend a few minutes noticing your surroundings, breathing comfortably, and writing one thing you appreciate.",min:10,vibe:"calm",cat:"reset",place:"any",people:"solo"}
+];
+let extraQuestCount=0;
+for(let i=0;i<extraQuestThemes.length && extraQuestCount<898;i++){
+  const theme=extraQuestThemes[i];
+  for(let j=0;j<extraQuestFormats.length && extraQuestCount<898;j++){
+    const f=extraQuestFormats[j];
+    const junior=(extraQuestCount%5===0);
+    const title=f.start+" "+theme;
+    quests.push({
+      title:title.charAt(0).toUpperCase()+title.slice(1),
+      emoji:f.emoji,
+      desc:f.desc.replaceAll("{t}",theme),
+      min:f.min,
+      max:junior?12:19,
+      place:f.place,
+      people:f.people,
+      vibe:f.vibe,
+      cat:f.cat,
+      age:junior?"8-12":"13+"
+    });
+    extraQuestCount++;
+  }
+}
+
 
 const $ = id => document.getElementById(id);
 const STORAGE = "tinyquest_v2_state";
