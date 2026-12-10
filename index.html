@@ -279,7 +279,7 @@ function startCompleteCooldown(){
 }
 function completeQuest(){
   if(!currentQuest||updateCompleteCooldown())return;
-  state.completed++;state.xp+=currentQuest.min;
+  state.completed++;state.xp+=currentQuest.min*10;
   const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}
   if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);
   saveState();renderStats();currentQuest=null;$("questResult").classList.remove("show");
