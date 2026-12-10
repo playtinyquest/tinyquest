@@ -242,7 +242,30 @@ function generateAnotherQuest(){
 }
 function renderQuest(){if(!currentQuest)return;$("resultEmoji").textContent=currentQuest.emoji;$("resultTitle").textContent=currentQuest.title;$("resultDesc").textContent=currentQuest.desc;$("resultTime").textContent="About "+currentQuest.min+" min";$("resultAge").textContent=currentQuest.age==="8-12"?"Ages 8–12":currentQuest.age==="13-15"?"Ages 13–15":"Ages 16–19";$("resultCategory").textContent=categoryName(currentQuest.cat);$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";$("favoriteBtn").setAttribute("aria-label",state.favorites.includes(currentQuest.title)?"Remove from saved quests":"Save this quest");$("questResult").classList.add("show");$("questResult").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function categoryName(cat){return({create:"Make something",learn:"Learn something",connect:"Connect",move:"Move",explore:"Explore",reset:"Reset & recharge"})[cat]||"Quest";}
-function completeQuest(){if(!currentQuest)return;state.completed++;state.xp+=currentQuest.min>=45?30:currentQuest.min>=20?20:10;const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);saveState();renderStats();showToast("Quest complete! XP earned. You're on a roll! ✨");currentQuest=null;$("questResult").classList.remove("show");}
+const COMPLETE_COOLDOWN_KEY = "tinyquest_complete_cooldown_until";
+let completeCooldownTimer = null;
+function updateCompleteCooldown(){
+  const btn=$("completeBtn");
+  const remaining=Math.max(0,Number(localStorage.getItem(COMPLETE_COOLDOWN_KEY)||0)-Date.now());
+  if(remaining>0){btn.disabled=true;btn.textContent="⏳ Wait "+Math.ceil(remaining/1000)+"s for more XP";btn.setAttribute("aria-label","Complete quest available in "+Math.ceil(remaining/1000)+" seconds");return true;}
+  btn.disabled=false;btn.textContent="✓ I did it — earn XP";btn.removeAttribute("aria-label");
+  if(completeCooldownTimer){clearInterval(completeCooldownTimer);completeCooldownTimer=null;}
+  return false;
+}
+function startCompleteCooldown(){
+  try{localStorage.setItem(COMPLETE_COOLDOWN_KEY,String(Date.now()+30000));}catch(e){}
+  updateCompleteCooldown();
+  if(completeCooldownTimer)clearInterval(completeCooldownTimer);
+  completeCooldownTimer=setInterval(updateCompleteCooldown,250);
+}
+function completeQuest(){
+  if(!currentQuest||updateCompleteCooldown())return;
+  state.completed++;state.xp+=currentQuest.min>=45?30:currentQuest.min>=20?20:10;
+  const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}
+  if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);
+  saveState();renderStats();currentQuest=null;$("questResult").classList.remove("show");
+  startCompleteCooldown();showToast("Quest complete! XP earned. Next XP in 30 seconds. ✨");
+}
 function toggleFavorite(){if(!currentQuest)return;const i=state.favorites.indexOf(currentQuest.title);if(i>=0){state.favorites.splice(i,1);showToast("Removed from saved quests.");}else{state.favorites.unshift(currentQuest.title);showToast("Saved for later! ♥");}saveState();$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";renderFavorites();}
 async function shareQuest(){if(!currentQuest)return;const text="My TinyQuest: "+currentQuest.title+" — "+currentQuest.desc+" Try it: "+location.href;try{if(navigator.share){await navigator.share({title:"TinyQuest quest",text:text,url:location.href});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);showToast("Quest copied — share it anywhere!");}else{showToast("Sharing isn't available in this browser.");}}catch(e){if(e.name!=="AbortError")showToast("Couldn't share just now.");}}
 function renderStats(){const level=Math.floor(state.xp/100)+1;const within=state.xp%100;$("xp").textContent=state.xp;$("level").textContent=level;$("streak").textContent=state.streak;$("levelProgress").style.width=within+"%";$("nextLevel").textContent=(100-within)+" XP to level "+(level+1)+" · "+state.completed+" quests completed";const list=[{n:1,label:"🌱 First Spark"},{n:5,label:"⭐ Quest Explorer"},{n:10,label:"🏆 Quest Champion"},{n:25,label:"🚀 Adventure Legend"},{n:50,label:"💎 Quest Icon"}];$("badges").innerHTML=list.map(b=>'<span class="badge '+(state.completed>=b.n?"":"locked")+'">'+b.label+(state.completed>=b.n?" ✓":" 🔒")+"</span>").join("");}
@@ -251,7 +274,7 @@ function showDaily(){const day=Math.floor(Date.now()/86400000);const dailyPool=q
 $("generateBtn").addEventListener("click",()=>generateQuest(false));$("surpriseBtn").addEventListener("click",()=>generateQuest(true));$("anotherBtn").onclick=generateAnotherQuest;$("completeBtn").addEventListener("click",completeQuest);$("favoriteBtn").addEventListener("click",toggleFavorite);$("shareBtn").addEventListener("click",shareQuest);
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀️ Theme":"🌙 Theme";try{localStorage.setItem("tq_theme",dark?"dark":"light");}catch(e){}});
 loadState();try{if(localStorage.getItem("tq_theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀️ Theme";}}catch(e){}
-renderStats();renderFavorites();showDaily();
+renderStats();renderFavorites();showDaily();updateCompleteCooldown();if(Number(localStorage.getItem(COMPLETE_COOLDOWN_KEY)||0)>Date.now())completeCooldownTimer=setInterval(updateCompleteCooldown,250);
 </script>
 </body>
 </html>
