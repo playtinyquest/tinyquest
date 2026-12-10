@@ -267,7 +267,7 @@ function updateCompleteCooldown(){
   const btn=$("completeBtn");
   const remaining=Math.max(0,Number(localStorage.getItem(COMPLETE_COOLDOWN_KEY)||0)-Date.now());
   if(remaining>0){btn.disabled=true;btn.textContent="⏳ Wait "+Math.ceil(remaining/1000)+"s for more XP";btn.setAttribute("aria-label","Complete quest available in "+Math.ceil(remaining/1000)+" seconds");return true;}
-  btn.disabled=false;btn.textContent="✓ I did it — earn "+(currentQuest?currentQuest.min:0)+" XP";btn.removeAttribute("aria-label");
+  btn.disabled=false;btn.textContent="✓ I did it — earn "+(currentQuest?currentQuest.min*100:0)+" XP";btn.removeAttribute("aria-label");
   if(completeCooldownTimer){clearInterval(completeCooldownTimer);completeCooldownTimer=null;}
   return false;
 }
@@ -279,7 +279,7 @@ function startCompleteCooldown(){
 }
 function completeQuest(){
   if(!currentQuest||updateCompleteCooldown())return;
-  state.completed++;state.xp+=currentQuest.min*10;
+  state.completed++;state.xp+=currentQuest.min*100;
   const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}
   if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);
   saveState();renderStats();currentQuest=null;$("questResult").classList.remove("show");
