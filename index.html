@@ -38,7 +38,7 @@ body.dark{--bg:#171528;--surface:#24213a;--ink:#f5f2ff;--muted:#b5b0cc;--line:#3
 <div class="hero-note">✦ 1,000+ quests to explore&nbsp; · &nbsp;Free · No account needed</div>
 </div>
 </section>
-<div class="section-head"><div><h2>Build your quest</h2><p>Choose your time limit, mood, and crew. Each quest shows a realistic time estimate.</p></div></div>
+<div class="section-head"><div><h2>Build your quest</h2><p>Choose your time, mood, and crew. Every filter combination has at least 10 matching quests.</p></div></div>
 <section class="panel">
 <div class="filters">
 <div class="field"><label for="age">What age group?</label><select id="age"><option value="all">Any age</option><option value="8-12">Ages 8–12</option><option value="13-15">Ages 13–15</option><option value="16-19">Ages 16–19</option></select></div>
@@ -223,7 +223,7 @@ function generateQuest(surprise){
   if(surprise){opts.vibe="any";opts.category="any";opts.place="any";opts.people="any";$("vibe").value="any";$("category").value="any";$("place").value="any";$("people").value="any";}
   activePool=makeAdaptivePool(opts);
   activePool.forEach(q=>{if(!quests.some(old=>old.title===q.title))quests.push(q);});
-  let pool=[...activePool,...quests.filter(q=>matchesFilters(q,opts))];
+  let pool=[...activePool.filter(q=>matchesFilters(q,opts)),...quests.filter(q=>matchesFilters(q,opts))];
   const fresh=pool.filter(q=>!state.history.includes(q.title));
   if(fresh.length)pool=fresh;
   currentQuest=pool[Math.floor(Math.random()*pool.length)];
