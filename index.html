@@ -100,6 +100,7 @@ for (let i = 0; i < questThemes.length; i++) {
     const age = i % 3 === 0 ? "8-12" : i % 3 === 1 ? "13-15" : "16-19";
     const title = theme.charAt(0).toUpperCase() + theme.slice(1) + ": " + f.suffix;
     quests.push({
+      questKey:"library:"+title,
       title,
       emoji: f.emoji,
       desc: f.desc.replaceAll("{t}", theme),
@@ -117,10 +118,10 @@ for (let i = 0; i < questThemes.length; i++) {
 
 const $ = id => document.getElementById(id);
 const STORAGE = "tinyquest_v2_state";
-let state = {xp:0,completed:0,streak:0,lastDay:"",favorites:[],history:[],plusUnlocked:false};
+let state = {xp:0,completed:0,streak:0,lastDay:"",favorites:[],history:[],playedQuestKeys:[],plusUnlocked:false};
 let currentQuest = null;
 let activePool = [];
-function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!saved.completed){state.completed=Number(localStorage.getItem("tqCompleted")||0);}if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];}catch(e){}}
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!saved.completed){state.completed=Number(localStorage.getItem("tqCompleted")||0);}if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];if(!Array.isArray(state.playedQuestKeys))state.playedQuestKeys=[];}catch(e){}}
 function saveState(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){showToast("Your browser couldn't save progress.");}}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function yesterdayKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
@@ -231,6 +232,7 @@ function makeAdaptivePool(opts){
     if(people==="solo")desc+=" This one is designed to do on your own.";
     desc+=" "+flavor[vibe];
     out.push({
+      questKey:"adaptive:"+theme+"|"+task[0],
       title:theme.charAt(0).toUpperCase()+theme.slice(1)+": "+task[0]+" "+(i+1)+" ("+opts.time+" min)",
       emoji:({create:"🎨",learn:"🧠",connect:"🫶",move:"⚡",explore:"🔎",reset:"🌿"})[cat],
       desc,min:opts.time,max:age==="8-12"?12:age==="13-15"?15:19,
@@ -261,15 +263,21 @@ function generateAnotherQuest(){
   currentQuest=choices[Math.floor(Math.random()*choices.length)];
   renderQuest();
 }
-function renderQuest(){if(!currentQuest)return;$("resultEmoji").textContent=currentQuest.emoji;$("resultTitle").textContent=currentQuest.title;$("resultDesc").textContent=currentQuest.desc;$("resultTime").textContent="About "+currentQuest.min+" min";$("resultAge").textContent=currentQuest.age==="8-12"?"Ages 8–12":currentQuest.age==="13-15"?"Ages 13–15":"Ages 16–19";$("resultCategory").textContent=categoryName(currentQuest.cat);$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";$("favoriteBtn").setAttribute("aria-label",state.favorites.includes(currentQuest.title)?"Remove from saved quests":"Save this quest");$("questResult").classList.add("show");$("questResult").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function renderQuest(){if(!currentQuest)return;$("resultEmoji").textContent=currentQuest.emoji;$("resultTitle").textContent=currentQuest.title;$("resultDesc").textContent=currentQuest.desc;$("resultTime").textContent="About "+currentQuest.min+" min";$("resultAge").textContent=currentQuest.age==="8-12"?"Ages 8–12":currentQuest.age==="13-15"?"Ages 13–15":"Ages 16–19";$("resultCategory").textContent=categoryName(currentQuest.cat);$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";$("favoriteBtn").setAttribute("aria-label",state.favorites.includes(currentQuest.title)?"Remove from saved quests":"Save this quest");$("questResult").classList.add("show");updateCompleteCooldown();$("questResult").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function categoryName(cat){return({create:"Make something",learn:"Learn something",connect:"Connect",move:"Move",explore:"Explore",reset:"Reset & recharge"})[cat]||"Quest";}
 const COMPLETE_COOLDOWN_KEY = "tinyquest_complete_cooldown_until";
 let completeCooldownTimer = null;
+function questReward(q){
+  if(!q)return 0;
+  const base=q.min*100;
+  const key=q.questKey||("legacy:"+q.title);
+  return state.playedQuestKeys.includes(key)?Math.max(50,Math.floor(base*0.1)):base;
+}
 function updateCompleteCooldown(){
   const btn=$("completeBtn");
   const remaining=Math.max(0,Number(localStorage.getItem(COMPLETE_COOLDOWN_KEY)||0)-Date.now());
   if(remaining>0){btn.disabled=true;btn.textContent="⏳ Wait "+Math.ceil(remaining/1000)+"s for more XP";btn.setAttribute("aria-label","Complete quest available in "+Math.ceil(remaining/1000)+" seconds");return true;}
-  btn.disabled=false;btn.textContent="✓ I did it — earn "+(currentQuest?currentQuest.min*100:0)+" XP";btn.removeAttribute("aria-label");
+  btn.disabled=false;btn.textContent="✓ I did it — earn "+questReward(currentQuest).toLocaleString()+" XP";btn.removeAttribute("aria-label");
   if(completeCooldownTimer){clearInterval(completeCooldownTimer);completeCooldownTimer=null;}
   return false;
 }
@@ -281,11 +289,15 @@ function startCompleteCooldown(){
 }
 function completeQuest(){
   if(!currentQuest||updateCompleteCooldown())return;
-  state.completed++;state.xp+=currentQuest.min*100;
+  const key=currentQuest.questKey||("legacy:"+currentQuest.title);
+  const repeat=state.playedQuestKeys.includes(key);
+  const earned=questReward(currentQuest);
+  state.completed++;state.xp+=earned;
+  if(!repeat)state.playedQuestKeys.push(key);
   const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}
   if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);
   saveState();renderStats();currentQuest=null;$("questResult").classList.remove("show");
-  startCompleteCooldown();showToast("Quest complete! XP earned. Next XP in 30 seconds. ✨");
+  startCompleteCooldown();showToast(repeat?"Quest replayed! "+earned.toLocaleString()+" bonus XP earned. ✨":"Quest complete! "+earned.toLocaleString()+" XP earned. ✨");
 }
 function toggleFavorite(){if(!currentQuest)return;const i=state.favorites.indexOf(currentQuest.title);if(i>=0){state.favorites.splice(i,1);showToast("Removed from saved quests.");}else{state.favorites.unshift(currentQuest.title);showToast("Saved for later! ♥");}saveState();$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";renderFavorites();}
 async function shareQuest(){if(!currentQuest)return;const text="My TinyQuest: "+currentQuest.title+" — "+currentQuest.desc+" Try it: "+location.href;try{if(navigator.share){await navigator.share({title:"TinyQuest quest",text:text,url:location.href});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);showToast("Quest copied — share it anywhere!");}else{showToast("Sharing isn't available in this browser.");}}catch(e){if(e.name!=="AbortError")showToast("Couldn't share just now.");}}
