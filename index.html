@@ -98,6 +98,7 @@ const $ = id => document.getElementById(id);
 const STORAGE = "tinyquest_v2_state";
 let state = {xp:0,completed:0,streak:0,lastDay:"",favorites:[],history:[]};
 let currentQuest = null;
+let activePool = [];
 function loadState(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"{}");state={...state,...saved};if(!saved.completed){state.completed=Number(localStorage.getItem("tqCompleted")||0);}if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.history))state.history=[];}catch(e){}}
 function saveState(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){showToast("Your browser couldn't save progress.");}}
 function todayKey(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
@@ -106,10 +107,139 @@ function showToast(msg){const t=$("toast");t.textContent=msg;t.classList.add("sh
 function ageMatch(q,age){if(age==="all")return true;return q.age===age;}
 function matchesFilters(q,opts){return q.min<=opts.time&&ageMatch(q,opts.age)&&(opts.place==="any"||q.place==="any"||q.place===opts.place)&&(opts.people==="any"||q.people==="any"||q.people===opts.people)&&(opts.vibe==="any"||q.vibe===opts.vibe)&&(opts.category==="any"||q.cat===opts.category);}
 function getOptions(){return{age:$("age").value,time:Number($("time").value),place:$("place").value,people:$("people").value,vibe:$("vibe").value,category:$("category").value};}
-function generateQuest(surprise){const opts=getOptions();if(surprise){opts.vibe="any";opts.category="any";opts.place="any";opts.people="any";$("vibe").value="any";$("category").value="any";$("place").value="any";$("people").value="any";}
-let pool=quests.filter(q=>matchesFilters(q,opts));if(!pool.length){showToast("No match yet — try a longer time or another vibe.");return;}
-const fresh=pool.filter(q=>!state.history.includes(q.title));if(fresh.length)pool=fresh;currentQuest=pool[Math.floor(Math.random()*pool.length)];renderQuest();}
-function generateAnotherQuest(){const opts=getOptions();const pool=quests.filter(q=>matchesFilters(q,opts));if(!pool.length){showToast("No match yet — try a longer time or another vibe.");return;}const previous=currentQuest?.title;let choices=pool.filter(q=>q.title!==previous&&!state.history.includes(q.title));if(!choices.length)choices=pool.filter(q=>q.title!==previous);if(!choices.length){showToast("That is the only quest matching these filters. Try changing a filter!");return;}currentQuest=choices[Math.floor(Math.random()*choices.length)];renderQuest();}
+function makeAdaptivePool(opts){
+  const categories=["create","learn","connect","move","explore","reset"];
+  const vibes=["creative","brainy","social","active","calm","silly"];
+  const ages=["8-12","13-15","16-19"];
+  const places=["inside","outside"];
+  const peopleOptions=["solo","friends"];
+  const tasks={
+    create:[
+      ["Quick sketch","Make a quick sketch inspired by {t}. Add three details that make it unmistakably yours."],
+      ["Tiny comic","Draw a three-panel comic about {t}: setup, surprise, punchline. Stick figures count!"],
+      ["Character creator","Invent a character from {t}. Give them a name, a special talent, and a funny weakness."],
+      ["Design challenge","Design a logo, badge, or poster for {t}. Choose a title and three visual details."],
+      ["Silly slogan","Create five silly slogans for {t}, then pick the one that would make people laugh most."],
+      ["Mini story","Write a short story about {t} with a beginning, a twist, and an ending."],
+      ["Paper prototype","Make a paper model or simple prop inspired by {t}, using materials you already have."],
+      ["Game designer","Invent a playable mini-game about {t}. Write the rules and test a round."],
+      ["Creative collection","Create a themed collection of ten drawings, names, cards, or ideas connected to {t}."],
+      ["World builder","Build a detailed mini-world around {t}: map it, add characters, and invent its funniest rule."]
+    ],
+    learn:[
+      ["One new fact","Find one surprising, trustworthy fact connected to {t}. Explain it in your own words."],
+      ["Three things","Discover three new things about {t}. Which fact surprised you most?"],
+      ["Teach-back","Learn a small new skill related to {t}, then teach the basics to someone else."],
+      ["Fact check","Find two claims about {t}. Check reliable sources and decide which claim is better supported."],
+      ["Mini quiz","Learn five facts about {t}, then turn them into a five-question quiz for someone."],
+      ["How it works","Explore how something connected to {t} works. Make a simple step-by-step explanation."],
+      ["Compare and discover","Compare two things connected to {t}. Find three similarities and three differences."],
+      ["Mini lesson","Learn a new concept related to {t}. Make a short lesson with an example and a quick quiz."],
+      ["Deep-dive notes","Explore {t} using a few reliable sources. Collect five interesting facts and explain what connects them."],
+      ["Teach a topic","Become the mini-expert on {t}: research it, organize the key ideas, and teach someone a short lesson."]
+    ],
+    connect:[
+      ["Would-you-rather","Create five funny would-you-rather questions about {t} and ask a family member or friend."],
+      ["Guess my choice","Pick something related to {t}. Give three clues and let someone guess your choice."],
+      ["Story swap","Take turns adding one sentence to a story about {t}. Keep going until you reach a ridiculous ending."],
+      ["Two-person challenge","You and someone else invent different versions of {t}, then explain your favorite details."],
+      ["Question round","Ask someone five lighthearted questions inspired by {t}. Trade roles afterward."],
+      ["Team brainstorm","Work together to invent a new version of {t}. Everyone must add at least two ideas."],
+      ["Mini game night","Create a short quiz or guessing game about {t} and play several rounds together."],
+      ["Make a shared story","Build a longer story about {t} together. Give each person a character and a plot twist."],
+      ["Friendly tournament","Create a safe, silly tournament based on {t}, with clear rounds and playful awards."],
+      ["Group creation","Plan and make a group project inspired by {t}. Give everyone a role and present the finished idea."]
+    ],
+    move:[
+      ["Move break","Choose a favorite song and make up a short, comfortable movement routine inspired by {t}."],
+      ["Movement mix","Try five gentle movement ideas inspired by {t}. Choose your favorites and repeat only what feels comfortable."],
+      ["Indoor movement game","Invent a safe movement game inspired by {t}, using open space and simple rules."],
+      ["Outdoor noticing walk","With permission, take a relaxed walk in a familiar safe place and spot five things that fit {t}."],
+      ["Dance director","Create a short dance or gesture sequence inspired by {t}. Make it as silly or simple as you like."],
+      ["Movement story","Act out a short story about {t} using simple gestures and poses."],
+      ["Family movement game","Create a low-pressure movement game about {t} that everyone can adapt to their comfort."],
+      ["Mini movement course","Plan a safe, easy movement sequence with several stations inspired by {t}. Include breaks."],
+      ["Choreography project","Create and practice a longer movement routine inspired by {t}, adding a beginning and ending."],
+      ["Movement party","Put together a relaxed movement session inspired by {t}, with song choices, options, and plenty of breaks."]
+    ],
+    explore:[
+      ["Spot five details","Look around your safe surroundings and find five small details that could belong in {t}."],
+      ["Color hunt","Find five colors in your surroundings that match the mood of {t}. Make a quick color palette."],
+      ["Tiny observation","Spend a few minutes noticing something ordinary as if it were part of {t}. List three details."],
+      ["Make a map","Draw a simple map of an imaginary place connected to {t}, with at least five labeled spots."],
+      ["Photo details","Take pictures of five objects or textures that remind you of {t}. Avoid faces and private information."],
+      ["Sound safari","Notice five everyday sounds that could fit the world of {t}. Give each one a funny name."],
+      ["Clue trail","Create a small, safe clue trail indoors for someone to follow, themed around {t}."],
+      ["Explore a topic","Explore a safe, familiar place or topic connected to {t}. Record ten interesting details."],
+      ["Mini field guide","Create a field guide for {t} with descriptions, categories, and illustrations."],
+      ["Discovery project","Plan a detailed discovery project about {t}, collecting observations and turning them into a mini-guide."]
+    ],
+    reset:[
+      ["Mood playlist","Make a three-song playlist that matches the mood of {t}. Give the playlist a fun title."],
+      ["Cozy scene","Set up a comfortable spot and imagine what a relaxing version of {t} would look and sound like."],
+      ["Doodle break","Make a page of tiny doodles inspired by {t}. No perfect art allowed."],
+      ["Calm creativity","Put on a favorite song and make a relaxed, no-pressure creative response to {t}."],
+      ["Imagination break","Close your eyes if comfortable and imagine a peaceful, funny place inspired by {t}. Write down details."],
+      ["Favorite-things list","Make a list of ten small things that would make the world of {t} more fun."],
+      ["Unplugged mini break","Take a screen-free break and make a simple paper puzzle or word game inspired by {t}."],
+      ["Comfort collection","Create a collection of music, colors, words, or drawings that capture a cozy version of {t}."],
+      ["Relaxing project","Make a relaxed, longer creative project inspired by {t}, taking breaks whenever you want."],
+      ["Recharge ritual","Design a fun, personal recharge routine themed around {t}, with music, creativity, and downtime."]
+    ]
+  };
+  const categoryChoices=opts.category==="any"?categories:[opts.category];
+  const vibeChoices=opts.vibe==="any"?vibes:[opts.vibe];
+  const ageChoices=opts.age==="all"?ages:[opts.age];
+  const placeChoices=opts.place==="any"?places:[opts.place];
+  const peopleChoices=opts.people==="any"?peopleOptions:[opts.people];
+  const flavor={creative:"Add your own creative twist.",brainy:"Look for a clever pattern or puzzle.",social:"Make it easy to share with someone.",active:"Keep it comfortable and take breaks.",calm:"Keep the pace relaxed and pressure-free.",silly:"Make the result as delightfully ridiculous as possible."};
+  const themeOffset=(opts.time+categoryChoices.length*11+vibeChoices.length*7)%questThemes.length;
+  const out=[];
+  for(let i=0;i<10;i++){
+    const cat=categoryChoices[i%categoryChoices.length];
+    const vibe=vibeChoices[i%vibeChoices.length];
+    const age=ageChoices[i%ageChoices.length];
+    const place=placeChoices[i%placeChoices.length];
+    const people=peopleChoices[i%peopleChoices.length];
+    const theme=questThemes[(themeOffset+i*7)%questThemes.length];
+    const task=tasks[cat][i%10];
+    let desc=task[1].replaceAll("{t}",theme);
+    if(place==="inside")desc+=" Do it indoors.";
+    if(place==="outside")desc+=" Do it outdoors in a familiar, safe place, with permission.";
+    if(people==="friends")desc+=" Invite a friend or family member to join in.";
+    if(people==="solo")desc+=" This one is designed to do on your own.";
+    desc+=" "+flavor[vibe];
+    out.push({
+      title:theme.charAt(0).toUpperCase()+theme.slice(1)+": "+task[0]+" "+(i+1)+" ("+opts.time+" min)",
+      emoji:({create:"🎨",learn:"🧠",connect:"🫶",move:"⚡",explore:"🔎",reset:"🌿"})[cat],
+      desc,min:opts.time,max:age==="8-12"?12:age==="13-15"?15:19,
+      place,people,vibe,cat,age
+    });
+  }
+  return out;
+}
+function generateQuest(surprise){
+  const opts=getOptions();
+  if(surprise){opts.vibe="any";opts.category="any";opts.place="any";opts.people="any";$("vibe").value="any";$("category").value="any";$("place").value="any";$("people").value="any";}
+  activePool=makeAdaptivePool(opts);
+  activePool.forEach(q=>{if(!quests.some(old=>old.title===q.title))quests.push(q);});
+  let pool=[...activePool,...quests.filter(q=>matchesFilters(q,opts))];
+  const fresh=pool.filter(q=>!state.history.includes(q.title));
+  if(fresh.length)pool=fresh;
+  currentQuest=pool[Math.floor(Math.random()*pool.length)];
+  renderQuest();
+}
+function generateAnotherQuest(){
+  const opts=getOptions();
+  const previous=currentQuest?.title;
+  let pool=[...activePool,...quests.filter(q=>matchesFilters(q,opts))];
+  let choices=pool.filter(q=>q.title!==previous&&!state.history.includes(q.title));
+  if(!choices.length)choices=pool.filter(q=>q.title!==previous);
+  if(!choices.length){activePool=makeAdaptivePool(opts);pool=activePool;choices=pool.filter(q=>q.title!==previous);}
+  if(!choices.length){showToast("Try changing a filter for a fresh set!");return;}
+  currentQuest=choices[Math.floor(Math.random()*choices.length)];
+  renderQuest();
+}
 function renderQuest(){if(!currentQuest)return;$("resultEmoji").textContent=currentQuest.emoji;$("resultTitle").textContent=currentQuest.title;$("resultDesc").textContent=currentQuest.desc;$("resultTime").textContent="About "+currentQuest.min+" min";$("resultAge").textContent=currentQuest.age==="8-12"?"Ages 8–12":currentQuest.age==="13-15"?"Ages 13–15":"Ages 16–19";$("resultCategory").textContent=categoryName(currentQuest.cat);$("favoriteBtn").textContent=state.favorites.includes(currentQuest.title)?"♥":"♡";$("favoriteBtn").setAttribute("aria-label",state.favorites.includes(currentQuest.title)?"Remove from saved quests":"Save this quest");$("questResult").classList.add("show");$("questResult").scrollIntoView({behavior:"smooth",block:"nearest"});}
 function categoryName(cat){return({create:"Make something",learn:"Learn something",connect:"Connect",move:"Move",explore:"Explore",reset:"Reset & recharge"})[cat]||"Quest";}
 function completeQuest(){if(!currentQuest)return;state.completed++;state.xp+=currentQuest.min>=45?30:currentQuest.min>=20?20:10;const today=todayKey();if(state.lastDay!==today){state.streak=state.lastDay===yesterdayKey()?state.streak+1:1;state.lastDay=today;}if(!state.history.includes(currentQuest.title))state.history.unshift(currentQuest.title);state.history=state.history.slice(0,40);saveState();renderStats();showToast("Quest complete! XP earned. You're on a roll! ✨");currentQuest=null;$("questResult").classList.remove("show");}
